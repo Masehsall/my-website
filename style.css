@@ -144,3 +144,16 @@ body.light {
   color: var(--muted);
   margin-bottom: 8px;
 }
+/* ===== GitHub card ===== */
+.github-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.github-card img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}

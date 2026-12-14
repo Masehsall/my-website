@@ -27,3 +27,35 @@ themeButton.addEventListener("click", function () {
 
   console.log("Theme switched!");
 });
+// ===== 3. Load my GitHub profile from the GitHub API =====
+async function loadGitHubProfile() {
+  const box = document.querySelector("#github-info");
+
+  try {
+    const response = await fetch("https://api.github.com/users/Masehsall");
+
+    if (!response.ok) {
+      throw new Error("Status " + response.status);
+    }
+
+    const data = await response.json();
+    console.log("GitHub data:", data);
+
+    box.innerHTML = `
+      <div class="github-card">
+        <img src="${data.avatar_url}" alt="My GitHub avatar">
+        <div>
+          <p><strong>@${data.login}</strong></p>
+          <p>📦 Public repos: ${data.public_repos}</p>
+          <p>👥 Followers: ${data.followers}</p>
+          <a href="${data.html_url}" target="_blank">View my GitHub →</a>
+        </div>
+      </div>
+    `;
+  } catch (error) {
+    console.error("Could not load GitHub data:", error);
+    box.textContent = "❌ Could not load GitHub info right now.";
+  }
+}
+
+loadGitHubProfile();
